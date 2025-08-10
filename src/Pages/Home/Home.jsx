@@ -1,7 +1,12 @@
 import React from "react";
+import Banner from "../../Components/Home/Banner/Banner";
 
 const Home = () => {
-  return <div>this is home</div>;
+  return (
+    <>
+      <Banner />
+    </>
+  );
 };
 
 export default Home;
