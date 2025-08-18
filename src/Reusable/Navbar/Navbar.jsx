@@ -22,7 +22,7 @@ const Navbar = () => {
   );
   return (
     <>
-      <div className="flex justify-between items-center bg-red-200 p-4">
+      <div className="flex justify-between items-center bg-red-200 py-4">
         <div className="flex items-center gap-2 md:gap-x-5">
           <div className="lg:hidden text-3xl" onClick={() => setOpen(!open)}>
             {open ? <MdOutlineClose /> : <IoMenu />}

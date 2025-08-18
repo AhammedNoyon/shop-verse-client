@@ -8,7 +8,6 @@ const MainLayouts = () => {
       <div className="w-full mx-auto">
         <Navbar />
       </div>
-
       <Outlet />
       <Footer />
     </>
