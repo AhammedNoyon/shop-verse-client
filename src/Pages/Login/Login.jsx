@@ -5,12 +5,33 @@ import { Link } from "react-router-dom";
 const Login = () => {
   const [showPass, setShowPass] = useState(false);
   // console.log(showPass);
+
+  // collect value of register form for create user with firebase
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    // console.log("register button clicked");
+
+    const form = new FormData(event.target);
+
+    const email = form.get("email");
+    const password = form.get("password");
+    const confirmedPass = form.get("confirmedPass");
+
+    console.log({
+      email,
+      password,
+      confirmedPass,
+    });
+  };
+
   return (
     <div className="max-w-md mx-auto mt-28">
       <h3 className="text-3xl font-bold mb-10"> Please register here</h3>
 
-      <form className="flex flex-col  gap-y-4">
+      <form onSubmit={handleSubmit} className="flex flex-col  gap-y-4">
         <input
+          required
           className="input focus:cursor-pointer focus:border-red-600  border-2"
           placeholder="Email"
           type="email"
@@ -18,6 +39,7 @@ const Login = () => {
         />
         <div className="relative">
           <input
+            required
             placeholder="password "
             className="input focus:cursor-pointer focus:border-red-600 border-2 "
             type={showPass ? "text" : "password"}
@@ -33,10 +55,11 @@ const Login = () => {
         <div>
           <div className="relative">
             <input
+              required
               placeholder="Confirmed Password"
               className="input focus:cursor-pointer focus:border-red-600 border-2 "
               type={showPass ? "text" : "password"}
-              name="confirmedPassword"
+              name="confirmedPass"
             />
             <div
               onClick={() => setShowPass(!showPass)}

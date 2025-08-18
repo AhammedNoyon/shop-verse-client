@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { IoMenu } from "react-icons/io5";
 import { MdOutlineClose, MdOutlineShoppingCart } from "react-icons/md";
 import { Link } from "react-router-dom";
+import { AuthContext } from "../../Provider/AuthProvider";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   // console.log(open);
+  const { name } = useContext(AuthContext);
+  console.log(name);
 
   const menuItems = (
     <>
